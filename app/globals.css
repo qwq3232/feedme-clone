@@ -128,3 +128,26 @@
     @apply font-sans;
   }
 }
+
+/* 추출한 Markdown 본문. 외부 HTML에는 class를 붙일 수 없어 요소 선택자로 모은다. */
+@layer components {
+  .markdown {
+    @apply flex flex-col gap-3 text-[0.9375rem] leading-relaxed wrap-anywhere;
+
+    :is(h1, h2, h3, h4, h5, h6) { @apply mt-3 font-semibold leading-snug; }
+    h1 { @apply text-xl; }
+    h2 { @apply text-lg; }
+    h3 { @apply text-base; }
+    ul { @apply list-disc pl-5; }
+    ol { @apply list-decimal pl-5; }
+    a { @apply underline underline-offset-4; }
+    blockquote { @apply border-l-3 pl-3 text-muted-foreground; }
+    pre { @apply overflow-x-auto rounded-lg bg-muted p-3 text-[0.8125rem] wrap-normal; }
+    code { @apply rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]; }
+    pre code { @apply bg-transparent p-0; }
+    table { @apply w-full border-collapse text-sm wrap-normal; }
+    :is(th, td) { @apply border px-2.5 py-1.5 text-left align-top; }
+    img { @apply h-auto max-w-full rounded-md; }
+    hr { @apply my-1; }
+  }
+}
